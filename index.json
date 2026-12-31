@@ -1,0 +1,17 @@
+{
+ "Kits": [
+  {
+   "Name": "Neon Overclock",
+   "Author": "Quixilir",
+   "Description": "An original neon city kit: bright synths, bouncy bass, and MVP music that grows with your kills.",
+   "License": "Original, free to share",
+   "Credits": "Composed in code with Claude. Cover picture included.",
+   "Size": 8719051,
+   "Sha256": "4104b6d79046361522b3f1e8cebb56c7dc569b375f66fd4d6dcf9d0de7769887",
+   "Tracks": 15,
+   "Issue": 0,
+   "Id": "neon-overclock-0",
+   "Cover": "neon-overclock-0.png"
+  }
+ ]
+}
