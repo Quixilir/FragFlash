@@ -1,0 +1,33 @@
+name: Release
+
+# Pushing a tag such as v1.0.0 builds FragFlash.exe and publishes it.
+on:
+  push:
+    tags: ["v*.*.*"]
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: windows-latest
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: 8.0.x
+      - name: Build
+        run: dotnet publish FragFlash/FragFlash.csproj -c Release -p:Version="${GITHUB_REF_NAME#v}" -o out
+      - name: Publish
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          {
+            cat docs/release-notes.md
+            echo
+            echo "SHA-256 of FragFlash.exe: \`$(sha256sum out/FragFlash.exe | cut -d' ' -f1)\`"
+          } > notes.md
+          gh release create "$GITHUB_REF_NAME" out/FragFlash.exe --verify-tag --title "FragFlash ${GITHUB_REF_NAME#v}" --notes-file notes.md
