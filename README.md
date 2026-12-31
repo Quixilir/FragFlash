@@ -35,6 +35,7 @@ FragFlash shows a picture from your folder when you get a kill, plays a sound, a
 - **MVP music by kills**, if you want it: different music for an MVP with 1, 2, 3, 4 kills or an ace
 - Import and export as ZIP. Kits exported from CS-Jukebox V2 work too.
 - **Teammates can hear your MVP music**, if you want it: FragFlash mixes it with your microphone, so you can keep talking. See [below](#let-teammates-hear-your-mvp-music).
+- **Community** page with original and free-to-use kits, each approved before it appears
 - **Kits from Reddit** opens the community page [r/CSJukeboxV2Kits](https://www.reddit.com/r/CSJukeboxV2Kits) in your browser. Download a kit there, and FragFlash notices the ZIP in your Downloads folder and offers to import it.
 
 Everything can be switched on or off.
@@ -80,6 +81,23 @@ FragFlash holds your talk key while your MVP music plays. The default is Mouse 4
 - While FragFlash is closed, the virtual microphone is silent. Choose your real microphone in CS2 again if you play without FragFlash.
 - If you hear yourself, open the Windows sound settings for CABLE Output and turn off **Listen to this device**.
 - Keep the music low. Players can mute or report you for loud music.
+
+### Share a kit with the community
+
+1. On the **Music kits** page, save your kit as a ZIP.
+2. On the **Community** page, press **Share a kit** and fill in the form on GitHub. The form and the ZIP are public.
+3. The ZIP is checked automatically. The kit appears in FragFlash after the owner of this project has approved it.
+
+Only share music you made yourself, or music whose license lets you share it. Songs from games, films, artists or YouTube are not accepted. If a kit uses your work without permission, press the flag on it in FragFlash, or [report it here](https://github.com/Quixilir/FragFlash/issues/new?template=report-kit.yml), and it will be removed.
+
+<details>
+<summary>For the owner: approving and removing kits</summary>
+
+Each submission gets a comment with the result of the check. Listen to every track and check the license, then answer with the `/approve CODE` line from that comment. The code belongs to that exact version, so a kit that is edited later needs a new approval. To refuse a kit, close the issue.
+
+To take a kit down, answer `/remove` in its issue, or `/remove kit-id` in a report. Copies that people already added stay with them. Only the owner can use these commands. Published kits are on the `community` branch, which keeps no history.
+
+</details>
 
 ## Is it safe?
 

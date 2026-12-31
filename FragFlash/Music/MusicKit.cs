@@ -43,6 +43,9 @@ namespace FragFlash
         /// <summary>Uses the MVP music for the number of kills in the round, where there is any.</summary>
         public bool MvpByKills { get; set; }
 
+        /// <summary>Set when the kit came from the community page.</summary>
+        public string CommunityId { get; set; } = "";
+
         [JsonIgnore]
         public string Folder { get; set; } = "";
 

@@ -45,6 +45,7 @@ namespace FragFlash
                     : button == NavOverlay ? new OverlayPage()
                     : button == NavKits ? new KitsPage()
                     : button == NavCreator ? new CreatorPage()
+                    : button == NavCommunity ? new CommunityPage()
                     : new SettingsPage();
                 pages[button] = page;
             }

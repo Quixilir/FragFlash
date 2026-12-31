@@ -1,0 +1,60 @@
+name: Community kits
+
+# New submissions are checked and get a comment. Only the owner of the project can publish or
+# remove a kit, by answering "/approve CODE" or "/remove".
+on:
+  issues:
+    types: [opened, edited]
+  issue_comment:
+    types: [created]
+
+permissions: {}
+
+jobs:
+  check:
+    if: github.event_name == 'issues' && startsWith(github.event.issue.title, '[Kit]') && github.event.issue.state == 'open'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: read
+      issues: write
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 .github/scripts/community.py check
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+
+  publish:
+    if: >-
+      github.event_name == 'issue_comment' && !github.event.issue.pull_request &&
+      github.event.comment.author_association == 'OWNER' &&
+      (startsWith(github.event.comment.body, '/approve') || startsWith(github.event.comment.body, '/remove'))
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    concurrency:
+      group: community-publish
+    permissions:
+      contents: write
+      issues: write
+    steps:
+      - uses: actions/checkout@v4
+      - name: Get the published kits
+        run: |
+          mkdir community
+          if git fetch --depth 1 origin community; then git archive FETCH_HEAD | tar x -C community; fi
+      - run: python3 .github/scripts/community.py command community
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+      - name: Save
+        # One commit without history, so that a removed kit is really gone from the branch.
+        run: |
+          remote=$(git remote get-url origin)
+          auth=$(git config --get http.https://github.com/.extraheader)
+          cd community
+          git init -q -b community
+          git add -A
+          git -c user.name="github-actions[bot]" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" commit -q -m "Community kits"
+          git -c http.https://github.com/.extraheader="$auth" push -q --force "$remote" community
+      - run: python3 .github/scripts/community.py done
+        env:
+          GITHUB_TOKEN: ${{ github.token }}

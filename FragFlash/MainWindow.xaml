@@ -39,6 +39,7 @@
                     <RadioButton x:Name="NavOverlay" Style="{StaticResource Nav}" Tag="&#xEB9F;" Content="Kill overlay" Checked="Navigate"/>
                     <RadioButton x:Name="NavKits" Style="{StaticResource Nav}" Tag="&#xEC4F;" Content="Music kits" Checked="Navigate"/>
                     <RadioButton x:Name="NavCreator" Style="{StaticResource Nav}" Tag="&#xE9E9;" Content="Kit creator" Checked="Navigate"/>
+                    <RadioButton x:Name="NavCommunity" Style="{StaticResource Nav}" Tag="&#xE716;" Content="Community" Checked="Navigate"/>
                     <RadioButton x:Name="NavSettings" Style="{StaticResource Nav}" Tag="&#xE713;" Content="Settings" Checked="Navigate"/>
                 </StackPanel>
             </DockPanel>

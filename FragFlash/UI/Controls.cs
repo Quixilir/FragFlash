@@ -328,14 +328,25 @@ namespace FragFlash
         public static ImageSource LoadImage(string path, int width)
         {
             if (string.IsNullOrEmpty(path) || !File.Exists(path)) return null;
+            return Decode(image =>
+            {
+                // The file may have changed since last time.
+                image.CreateOptions = BitmapCreateOptions.IgnoreImageCache;
+                image.UriSource = new Uri(path);
+            }, width);
+        }
+
+        public static ImageSource LoadImage(byte[] data, int width) => Decode(image => image.StreamSource = new MemoryStream(data), width);
+
+        private static ImageSource Decode(Action<BitmapImage> setSource, int width)
+        {
             try
             {
                 var image = new BitmapImage();
                 image.BeginInit();
                 image.CacheOption = BitmapCacheOption.OnLoad;
-                image.CreateOptions = BitmapCreateOptions.IgnoreImageCache;
                 image.DecodePixelWidth = width;
-                image.UriSource = new Uri(path);
+                setSource(image);
                 image.EndInit();
                 image.Freeze();
                 return image;

@@ -1,0 +1,60 @@
+name: Share a music kit
+description: Offer a kit for the Community page in FragFlash
+title: "[Kit] "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Only share music **you made yourself**, or music whose license lets you share it.
+        Songs from games, films, artists or YouTube are not accepted, also not as remixes or covers. This form and the ZIP are public.
+  - type: input
+    id: name
+    attributes:
+      label: Kit name
+    validations:
+      required: true
+  - type: input
+    id: author
+    attributes:
+      label: Made by
+      description: The name to show in the app. It does not have to be your real name.
+    validations:
+      required: true
+  - type: textarea
+    id: description
+    attributes:
+      label: Description
+      description: One or two sentences, up to 200 characters.
+    validations:
+      required: true
+  - type: dropdown
+    id: license
+    attributes:
+      label: License
+      options:
+        - Made by me, free to share
+        - CC0 / public domain
+        - CC BY 4.0
+        - CC BY-SA 4.0
+        - Other free license
+    validations:
+      required: true
+  - type: textarea
+    id: credits
+    attributes:
+      label: Credits and sources
+      description: If you did not make all of it, list every track with its artist, license and a link to where the license is stated.
+  - type: textarea
+    id: file
+    attributes:
+      label: Kit ZIP
+      description: Export the kit on the Music kits page, then drag the ZIP here. Up to 25 MB.
+    validations:
+      required: true
+  - type: checkboxes
+    id: rights
+    attributes:
+      label: Rights
+      options:
+        - label: I made this music and the picture myself, or their licenses let me share them, and FragFlash may offer this kit for free.
+          required: true

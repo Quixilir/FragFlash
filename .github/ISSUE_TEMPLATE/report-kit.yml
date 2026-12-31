@@ -1,0 +1,29 @@
+name: Report a community kit
+description: Tell us about a kit that should not be on the Community page
+title: "[Report] "
+body:
+  - type: input
+    id: kit
+    attributes:
+      label: Kit
+      description: Filled in by FragFlash.
+    validations:
+      required: true
+  - type: dropdown
+    id: reason
+    attributes:
+      label: Reason
+      options:
+        - It uses my music or picture without permission
+        - It uses someone else's music or picture without permission
+        - Offensive content
+        - It does not work
+    validations:
+      required: true
+  - type: textarea
+    id: details
+    attributes:
+      label: Details
+      description: Which track or picture is it? If it is yours, add a link to the original. Reports are public, so leave out private details.
+    validations:
+      required: true

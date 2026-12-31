@@ -30,6 +30,9 @@ namespace FragFlash
                 Dialog.Show("Something went wrong", args.Exception.Message + "\n\nDetails are in debug_log.txt in the data folder.");
             };
 
+            int community = Array.IndexOf(e.Args, "--community");
+            if (community >= 0 && community + 1 < e.Args.Length) Community.Address = e.Args[community + 1].TrimEnd('/') + "/";
+
             try
             {
                 Hub.Start(FindDataFolder(e.Args));
