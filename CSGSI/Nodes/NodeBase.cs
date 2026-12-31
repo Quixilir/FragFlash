@@ -1,0 +1,105 @@
+using Newtonsoft.Json.Linq;
+using System;
+using System.Globalization;
+
+namespace CSGSI.Nodes
+{
+    /// <summary>
+    /// The base type for all nodes.
+    /// </summary>
+    public class NodeBase
+    {
+        /// <summary>
+        /// The data that was passed via JSON.
+        /// </summary>
+        protected JObject _data;
+
+        /// <summary>
+        /// The raw JSON string that was used to construct this node.
+        /// </summary>
+        public string JSON { get; private set; }
+
+        /// <summary>
+        /// Whether or not this node contains data (i.e. JSON string is not empty)
+        /// </summary>
+        public bool HasData => !string.IsNullOrWhiteSpace(JSON);
+
+        internal NodeBase(string json)
+        {
+            //for some reason empty/non existant children in the JSON are now being set to "true".
+            //e.g.: "round": true
+            if (json.Equals("") || json.Equals("true", StringComparison.InvariantCultureIgnoreCase))
+            {
+                json = "{}";
+            }
+            _data = JObject.Parse(json);
+            JSON = json;
+        }
+
+        internal string GetString(string name)
+        {
+            return _data?[name]?.ToString() ?? "";
+        }
+
+        internal int GetInt32(string name)
+        {
+            if (int.TryParse(_data[name]?.ToString() ?? "-1", out int result))
+            {
+                return result;
+            }
+            return -1;
+        }
+
+        internal T GetEnum<T>(string name)
+        {
+            string value = (_data[name]?.ToString().Replace(" ", String.Empty).Replace("_", string.Empty) ?? "Undefined");
+            try
+            {
+                object parsed = Enum.Parse(typeof(T), value, true);
+                if (Enum.IsDefined(typeof(T), parsed))
+                    return (T)parsed;
+            }
+            catch (Exception)
+            {
+                // Unknown values are treated as the zero-valued Undefined member.
+            }
+
+            return (T)Enum.ToObject(typeof(T), 0);
+        }
+
+        internal bool GetBool(string name)
+        {
+            return _data?[name]?.ToObject<bool>() ?? false;
+        }
+
+        internal Vector3 GetVector3(string name)
+        {
+            if (_data[name] == null)
+            {
+                return Vector3.Empty;
+            }
+
+            return Vector3.FromComponentString(_data[name].ToString());
+        }
+
+        internal float GetFloat(string name)
+        {
+            JToken token = _data?[name];
+            if (token == null)
+                return -1;
+
+            // Avoid converting numeric tokens through a culture-formatted
+            // string (for example, 9.8 becoming "9,8" on some systems).
+            if (token.Type == JTokenType.Float || token.Type == JTokenType.Integer)
+            {
+                try { return token.Value<float>(); }
+                catch (Exception) { return -1; }
+            }
+
+            if (float.TryParse(token.Value<string>(), NumberStyles.Float, CultureInfo.InvariantCulture, out float value))
+                return value;
+
+            return -1;
+        }
+    }
+}

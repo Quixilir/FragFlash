@@ -1,0 +1,66 @@
+<UserControl x:Class="FragFlash.SettingsPage"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:ui="clr-namespace:FragFlash"
+             Binding.SourceUpdated="OnEdited">
+    <ScrollViewer VerticalScrollBarVisibility="Auto" Focusable="False">
+        <StackPanel Margin="28,0,28,14">
+            <TextBlock Text="Settings" Style="{StaticResource Title}" Margin="0,0,0,16"/>
+
+            <Border Style="{StaticResource CardBox}">
+                <StackPanel>
+                    <TextBlock Text="Game" Style="{StaticResource Heading}" Margin="0,0,0,12"/>
+                    <DockPanel>
+                        <Button DockPanel.Dock="Right" Content="Choose folder" Margin="8,0,0,0" Click="ChooseGame"/>
+                        <Border Background="{StaticResource Field}" BorderBrush="{StaticResource Line}" BorderThickness="1" CornerRadius="7" Height="34" Padding="11,0">
+                            <TextBlock x:Name="GameText" VerticalAlignment="Center" TextTrimming="CharacterEllipsis"/>
+                        </Border>
+                    </DockPanel>
+                    <StackPanel Orientation="Horizontal" Margin="0,12,0,0">
+                        <TextBlock Text="Port" VerticalAlignment="Center" Margin="0,0,10,0"/>
+                        <TextBox x:Name="PortBox" Width="80" Height="34" MaxLength="5" AutomationProperties.Name="Port"/>
+                        <Button Content="Apply" Margin="8,0,0,0" Click="ApplyPort"/>
+                    </StackPanel>
+                    <TextBlock Style="{StaticResource Hint}" Margin="0,10,0,0"
+                               Text="Only change the port if another program uses it. CS2 must be restarted afterwards."/>
+                </StackPanel>
+            </Border>
+
+            <Border Style="{StaticResource CardBox}">
+                <StackPanel>
+                    <TextBlock Text="Music" Style="{StaticResource Heading}" Margin="0,0,0,8"/>
+                    <ui:SliderRow Label="Volume" LabelWidth="230" Minimum="0" Maximum="100" Step="5" Unit="%" Value="{ui:Edit MusicVolume}"/>
+                    <ui:SliderRow Label="While I am alive in a round" LabelWidth="230" Minimum="0" Maximum="100" Step="5" Unit="%" Value="{ui:Edit AliveVolume}"/>
+                    <ui:SliderRow Label="Fade out" LabelWidth="230" Minimum="0" Maximum="3000" Step="100" Unit="ms" Value="{ui:Edit FadeOutMs}"/>
+                    <CheckBox Content="Silent while CS2 is not the active window" IsChecked="{ui:Edit MuteWhenInactive}"/>
+                    <TextBlock Style="{StaticResource Hint}" Margin="0,8,0,0"
+                               Text="Turn off the game's own music in CS2 under Settings, Audio, Music, or both play at once."/>
+                </StackPanel>
+            </Border>
+
+            <Border Style="{StaticResource CardBox}">
+                <StackPanel>
+                    <TextBlock Text="Program" Style="{StaticResource Heading}" Margin="0,0,0,8"/>
+                    <CheckBox x:Name="AutostartBox" Content="Start with Windows, hidden in the tray" Click="ToggleAutostart"/>
+                    <CheckBox Content="Minimize to the tray" IsChecked="{ui:Edit MinimizeToTray}"/>
+                    <CheckBox Content="Look for updates at start" IsChecked="{ui:Edit CheckForUpdates}"/>
+                    <Button Content="Open data folder" HorizontalAlignment="Left" Margin="0,10,0,0" Click="OpenData"/>
+                    <TextBlock Style="{StaticResource Hint}" Margin="0,8,0,0" Text="Holds your settings, kits and debug_log.txt, which helps when something goes wrong."/>
+                </StackPanel>
+            </Border>
+
+            <Border Style="{StaticResource CardBox}">
+                <StackPanel>
+                    <TextBlock x:Name="AboutTitle" Style="{StaticResource Heading}"/>
+                    <TextBlock Style="{StaticResource Hint}" Margin="0,6,0,12"
+                               Text="Inspired by ChickBeat, and built on the open-source CS-Jukebox V2, both by TYFALY. Free software under the GNU GPL v3. Not affiliated with Valve."/>
+                    <StackPanel Orientation="Horizontal">
+                        <Button Content="FragFlash on GitHub" Click="OpenProject"/>
+                        <Button Content="ChickBeat" Margin="8,0,0,0" Click="OpenChickBeat"/>
+                        <Button Content="CS-Jukebox V2" Margin="8,0,0,0" Click="OpenJukebox"/>
+                    </StackPanel>
+                </StackPanel>
+            </Border>
+        </StackPanel>
+    </ScrollViewer>
+</UserControl>

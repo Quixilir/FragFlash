@@ -1,0 +1,101 @@
+<UserControl x:Class="FragFlash.HomePage"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:ui="clr-namespace:FragFlash">
+    <ScrollViewer VerticalScrollBarVisibility="Auto" Focusable="False">
+        <StackPanel Margin="28,0,28,14">
+            <TextBlock Text="Home" Style="{StaticResource Title}" Margin="0,0,0,16"/>
+
+            <Border Style="{StaticResource CardBox}">
+                <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="Auto"/>
+                        <ColumnDefinition/>
+                        <ColumnDefinition Width="Auto"/>
+                    </Grid.ColumnDefinitions>
+                    <Border Width="44" Height="44" CornerRadius="10" Background="{StaticResource Raised}" Margin="0,0,16,0" VerticalAlignment="Top">
+                        <TextBlock x:Name="StatusIcon" Style="{StaticResource Icon}" FontSize="20" HorizontalAlignment="Center"/>
+                    </Border>
+                    <StackPanel Grid.Column="1" VerticalAlignment="Center">
+                        <TextBlock x:Name="StatusTitle" Style="{StaticResource Heading}"/>
+                        <TextBlock x:Name="StatusText" Style="{StaticResource Hint}" Margin="0,3,0,0"/>
+                    </StackPanel>
+                    <Button x:Name="StatusButton" Grid.Column="2" Style="{StaticResource Primary}" Content="Choose CS2 folder" Margin="16,0,0,0" VerticalAlignment="Center" Click="ChooseGame"/>
+                </Grid>
+            </Border>
+
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition/>
+                    <ColumnDefinition Width="14"/>
+                    <ColumnDefinition/>
+                </Grid.ColumnDefinitions>
+
+                <Border Style="{StaticResource CardBox}">
+                    <StackPanel>
+                        <DockPanel>
+                            <CheckBox x:Name="OverlayOn" DockPanel.Dock="Right" Margin="0" Click="ToggleOverlay" AutomationProperties.Name="Kill overlay"/>
+                            <TextBlock Text="Kill overlay" Style="{StaticResource Heading}"/>
+                        </DockPanel>
+                        <Border Height="150" CornerRadius="9" Background="{StaticResource Field}" Margin="0,14" ClipToBounds="True">
+                            <Grid>
+                                <Image x:Name="OverlayPreview" Stretch="Uniform" Margin="8"/>
+                                <TextBlock x:Name="OverlayEmpty" Style="{StaticResource Hint}" Text="Choose a picture folder on the Kill overlay page." Margin="20" TextAlignment="Center" VerticalAlignment="Center"/>
+                            </Grid>
+                        </Border>
+                        <ComboBox x:Name="ProfileBox" SelectionChanged="ChooseProfile" DisplayMemberPath="Name" AutomationProperties.Name="Overlay profile"/>
+                        <StackPanel Orientation="Horizontal" Margin="0,12,0,0">
+                            <Button Tag="&#xE768;" Content="Test a headshot" Click="TestOverlay"/>
+                            <Button Content="Settings" Margin="8,0,0,0" Click="OpenOverlay"/>
+                        </StackPanel>
+                    </StackPanel>
+                </Border>
+
+                <Border Grid.Column="2" Style="{StaticResource CardBox}">
+                    <StackPanel>
+                        <DockPanel>
+                            <CheckBox x:Name="MusicOn" DockPanel.Dock="Right" Margin="0" Click="ToggleMusic" AutomationProperties.Name="Music"/>
+                            <TextBlock Text="Music kit" Style="{StaticResource Heading}"/>
+                        </DockPanel>
+                        <Border Height="150" CornerRadius="9" Background="{StaticResource Field}" Margin="0,14" ClipToBounds="True">
+                            <Grid>
+                                <Image x:Name="KitArtwork" Stretch="Uniform"/>
+                                <StackPanel x:Name="KitEmpty" VerticalAlignment="Center">
+                                    <TextBlock Text="&#xEC4F;" Style="{StaticResource Icon}" FontSize="30" Foreground="{StaticResource Muted}" HorizontalAlignment="Center"/>
+                                    <TextBlock x:Name="KitEmptyText" Style="{StaticResource Hint}" Margin="20,10,20,0" TextAlignment="Center"/>
+                                </StackPanel>
+                            </Grid>
+                        </Border>
+                        <ComboBox x:Name="KitBox" SelectionChanged="ChooseKit" DisplayMemberPath="Name" AutomationProperties.Name="Music kit"/>
+                        <ui:SliderRow x:Name="VolumeRow" Label="Volume" LabelWidth="60" Minimum="0" Maximum="100" Step="5" Unit="%" Margin="0,15,0,2"/>
+                    </StackPanel>
+                </Border>
+            </Grid>
+
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition/>
+                    <ColumnDefinition Width="14"/>
+                    <ColumnDefinition/>
+                </Grid.ColumnDefinitions>
+                <Border Style="{StaticResource CardBox}">
+                    <StackPanel>
+                        <TextBlock Text="This match" Style="{StaticResource Heading}" Margin="0,0,0,12"/>
+                        <TextBlock x:Name="MatchEmpty" Style="{StaticResource Hint}" Text="Your score appears here while you play."/>
+                        <UniformGrid x:Name="MatchGrid" Rows="1"/>
+                        <TextBlock x:Name="MatchMap" Style="{StaticResource Hint}" Margin="0,8,0,0"/>
+                    </StackPanel>
+                </Border>
+                <Border Grid.Column="2" Style="{StaticResource CardBox}">
+                    <StackPanel>
+                        <DockPanel Margin="0,0,0,12">
+                            <Button DockPanel.Dock="Right" Content="Reset" Padding="10,3" FontSize="12" Click="ResetStats"/>
+                            <TextBlock Text="Today" Style="{StaticResource Heading}"/>
+                        </DockPanel>
+                        <UniformGrid x:Name="TodayGrid" Rows="1"/>
+                    </StackPanel>
+                </Border>
+            </Grid>
+        </StackPanel>
+    </ScrollViewer>
+</UserControl>

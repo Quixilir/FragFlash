@@ -1,0 +1,44 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net8.0-windows</TargetFramework>
+    <RootNamespace>FragFlash</RootNamespace>
+    <UseWPF>true</UseWPF>
+    <!-- For the overlay windows, the tray icon and the colour dialog. -->
+    <UseWindowsForms>true</UseWindowsForms>
+    <ApplicationIcon>Assets\fragflash.ico</ApplicationIcon>
+    <ApplicationManifest>app.manifest</ApplicationManifest>
+    <NoWarn>$(NoWarn);WFAC010;WFO0003</NoWarn>
+    <Version>1.0.0</Version>
+    <Product>FragFlash</Product>
+    <Description>Kill pictures, sounds and music kits for Counter-Strike 2</Description>
+    <SatelliteResourceLanguages>en</SatelliteResourceLanguages>
+    <!-- One portable file that needs nothing installed. -->
+    <RuntimeIdentifier>win-x64</RuntimeIdentifier>
+    <SelfContained>true</SelfContained>
+    <PublishSingleFile>true</PublishSingleFile>
+    <IncludeNativeLibrariesForSelfExtract>true</IncludeNativeLibrariesForSelfExtract>
+    <EnableCompressionInSingleFile>true</EnableCompressionInSingleFile>
+  </PropertyGroup>
+
+  <PropertyGroup Condition="'$(Configuration)' == 'Release'">
+    <DebugType>none</DebugType>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Newtonsoft.Json" Version="13.0.1" />
+    <PackageReference Include="NAudio" Version="2.1.0" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\CSGSI\CSGSI.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <EmbeddedResource Include="Assets\gsi.cfg" LogicalName="FragFlash.gsi.cfg" />
+    <Resource Include="Assets\fragflash.ico" />
+    <Resource Include="Assets\logo.png" />
+  </ItemGroup>
+
+</Project>

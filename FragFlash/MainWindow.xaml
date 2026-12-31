@@ -1,0 +1,55 @@
+<Window x:Class="FragFlash.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="FragFlash" Width="1120" Height="760" MinWidth="960" MinHeight="600"
+        WindowStartupLocation="CenterScreen" WindowStyle="None" Icon="Assets/fragflash.ico"
+        Background="{StaticResource Back}" Foreground="{StaticResource Text}"
+        FontFamily="Segoe UI Variable Text, Segoe UI" FontSize="13.5" UseLayoutRounding="True">
+    <WindowChrome.WindowChrome>
+        <WindowChrome CaptionHeight="40" ResizeBorderThickness="6" GlassFrameThickness="0,0,0,1" CornerRadius="0"/>
+    </WindowChrome.WindowChrome>
+    <Grid x:Name="Root">
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="214"/>
+            <ColumnDefinition/>
+        </Grid.ColumnDefinitions>
+
+        <Border Background="{StaticResource Side}" BorderBrush="{StaticResource Line}" BorderThickness="0,0,1,0">
+            <DockPanel Margin="12,14">
+                <StackPanel DockPanel.Dock="Top" Orientation="Horizontal" Margin="6,2,0,22">
+                    <Image Source="Assets/logo.png" Width="30" Height="30" RenderOptions.BitmapScalingMode="HighQuality"/>
+                    <TextBlock Text="FragFlash" FontSize="17" FontWeight="Bold" Margin="10,0,0,0" VerticalAlignment="Center"/>
+                </StackPanel>
+
+                <StackPanel DockPanel.Dock="Bottom">
+                    <Button x:Name="UpdateButton" Tag="&#xE896;" Content="Update available" Style="{StaticResource Primary}" Margin="0,0,0,10" Visibility="Collapsed" Click="OpenUpdate"/>
+                    <Border Background="{StaticResource Card}" CornerRadius="10" Padding="12,10">
+                        <StackPanel>
+                            <StackPanel Orientation="Horizontal">
+                                <Ellipse x:Name="LinkDot" Width="8" Height="8" Margin="1,1,8,0"/>
+                                <TextBlock x:Name="LinkText" FontWeight="SemiBold" FontSize="12.5"/>
+                            </StackPanel>
+                            <CheckBox x:Name="MuteBox" Content="Mute everything" Margin="0,10,0,0" FontSize="12.5" Click="ToggleMute"/>
+                        </StackPanel>
+                    </Border>
+                </StackPanel>
+
+                <StackPanel>
+                    <RadioButton x:Name="NavHome" Style="{StaticResource Nav}" Tag="&#xE80F;" Content="Home" Checked="Navigate"/>
+                    <RadioButton x:Name="NavOverlay" Style="{StaticResource Nav}" Tag="&#xEB9F;" Content="Kill overlay" Checked="Navigate"/>
+                    <RadioButton x:Name="NavKits" Style="{StaticResource Nav}" Tag="&#xEC4F;" Content="Music kits" Checked="Navigate"/>
+                    <RadioButton x:Name="NavCreator" Style="{StaticResource Nav}" Tag="&#xE9E9;" Content="Kit creator" Checked="Navigate"/>
+                    <RadioButton x:Name="NavSettings" Style="{StaticResource Nav}" Tag="&#xE713;" Content="Settings" Checked="Navigate"/>
+                </StackPanel>
+            </DockPanel>
+        </Border>
+
+        <ContentControl x:Name="PageHost" Grid.Column="1" Margin="0,40,0,0" Focusable="False"/>
+
+        <StackPanel Grid.Column="1" Orientation="Horizontal" HorizontalAlignment="Right" VerticalAlignment="Top" Height="32">
+            <Button Style="{StaticResource WindowButton}" Content="&#xE921;" Click="Minimize" AutomationProperties.Name="Minimize"/>
+            <Button x:Name="MaximizeButton" Style="{StaticResource WindowButton}" Content="&#xE922;" Click="ToggleMaximize" AutomationProperties.Name="Maximize"/>
+            <Button Style="{StaticResource WindowButton}" Content="&#xE8BB;" Click="CloseWindow" AutomationProperties.Name="Close"/>
+        </StackPanel>
+    </Grid>
+</Window>
