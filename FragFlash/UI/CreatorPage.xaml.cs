@@ -32,6 +32,8 @@ namespace FragFlash
             public string Name { get; init; }
             public string Tag { get; init; }
             public string Hint { get; init; }
+            public bool IsMvp => Event == MusicEvent.Mvp;
+            public bool ByKills { get; init; }
             public ObservableCollection<TrackRow> Tracks { get; init; }
         }
 
@@ -95,9 +97,10 @@ namespace FragFlash
 
             Artwork.Source = Ui.LoadImage(kit.ArtworkPath, 160);
             ClearArtworkButton.IsEnabled = Artwork.Source != null;
-            Events.ItemsSource = MusicEvents.All.Select(item => new EventRow
+            Events.ItemsSource = MusicEvents.All.SelectMany(item =>
+                item.Event == MusicEvent.Mvp && kit.MvpByKills ? MusicEvents.MvpKills.Prepend(item) : new[] { item }).Select(item => new EventRow
             {
-                Event = item.Event, Name = item.Name, Tag = item.Tag, Hint = item.Hint,
+                Event = item.Event, Name = item.Name, Tag = item.Tag, Hint = item.Hint, ByKills = kit.MvpByKills,
                 Tracks = new(kit.For(item.Event).Select(track => new TrackRow { Track = track, Event = item.Event }))
             }).ToList();
             ShowPlaying();
@@ -243,6 +246,14 @@ namespace FragFlash
             Save();
             KitStore.RemoveUnusedFiles(kit);
             Hub.NotifyChanged();
+        }
+
+        private void ToggleMvpByKills(object sender, RoutedEventArgs e)
+        {
+            if (Hub.Player.Preview != null) Hub.Player.Stop();
+            kit.MvpByKills = ((CheckBox)sender).IsChecked == true;
+            Save();
+            Fill();
         }
 
         private void ChooseArtwork(object sender, RoutedEventArgs e)

@@ -8,11 +8,13 @@ namespace FragFlash
     public static class Hub
     {
         private static DispatcherTimer saveTimer;
+        private static TalkKey talkKey;
 
         public static string DataFolder { get; private set; }
         public static Settings Settings { get; private set; }
         public static KitStore Kits { get; private set; }
         public static MusicPlayer Player { get; private set; }
+        public static VoiceMix VoiceMix { get; private set; }
         public static KillEffects Effects { get; private set; }
         public static GameLink Link { get; private set; }
         public static LinkImporter Importer { get; private set; }
@@ -37,6 +39,10 @@ namespace FragFlash
             Player = new MusicPlayer();
             Effects = new KillEffects(Path.Combine(dataFolder, "session_stats.json"));
             Effects.Apply(Settings.Profile);
+            VoiceMix = new VoiceMix();
+            Player.Listener = VoiceMix.AddMusic;
+            talkKey = new TalkKey(() => VoiceMix.Running && Player.IsSharing, () => Settings.ShareKey);
+            ApplyVoiceMix();
             Link = new GameLink(Settings, Kits, Player, Effects);
             ApplySound();
             Link.Start();
@@ -50,6 +56,14 @@ namespace FragFlash
             Player.MasterVolume = Settings.MusicVolume / 100f;
             Player.FadeOutMs = Settings.FadeOutMs;
             if (!Settings.MusicEnabled && Player.Preview == null) Player.Stop();
+        }
+
+        public static void ApplyVoiceMix()
+        {
+            VoiceMix.Apply(new VoiceMixOptions(Settings.ShareEnabled, Settings.ShareMicrophone,
+            Settings.ShareCable, Settings.ShareVoice, Settings.ShareMusic,
+            Settings.ShareVoiceVolume, Settings.ShareMusicVolume));
+            talkKey.Enabled = Settings.ShareEnabled && Settings.ShareMusic && Settings.ShareHoldKey;
         }
 
         /// <summary>Saves the settings shortly after the last of several quick changes.</summary>
@@ -100,8 +114,10 @@ namespace FragFlash
             if (Link == null) return;
             if (saveTimer?.IsEnabled == true) SaveNow();
             Link.Dispose();
+            talkKey.Dispose();
             Effects.Dispose();
             Player.Dispose();
+            VoiceMix.Dispose();
             Settings.Save();
         }
     }

@@ -40,6 +40,52 @@
 
             <Border Style="{StaticResource CardBox}">
                 <StackPanel>
+                    <TextBlock Text="MVP music for teammates too" Style="{StaticResource Heading}" Margin="0,0,0,4"/>
+                    <TextBlock Style="{StaticResource Hint}" Margin="0,0,0,8"
+                               Text="Optional. Mixes your microphone with your MVP music, and gives the result to CS2 through a virtual microphone. You can keep talking as usual. All other music and sounds stay with you."/>
+                    <CheckBox Content="Let teammates hear my MVP music" IsChecked="{ui:Edit ShareEnabled}"/>
+                    <StackPanel x:Name="NoCable" Margin="0,8,0,0">
+                        <TextBlock Style="{StaticResource Hint}" Text="This needs a virtual microphone. VB-CABLE is free: download it, run its setup as administrator, and restart Windows."/>
+                        <Button Content="Get VB-CABLE" HorizontalAlignment="Left" Margin="0,8,0,0" Click="GetCable"/>
+                    </StackPanel>
+                    <StackPanel x:Name="ShareOptions" Margin="0,8,0,0">
+                        <Grid Margin="0,4">
+                            <Grid.ColumnDefinitions><ColumnDefinition Width="230"/><ColumnDefinition/></Grid.ColumnDefinitions>
+                            <TextBlock Text="My microphone" VerticalAlignment="Center"/>
+                            <ComboBox x:Name="MicrophoneBox" Grid.Column="1" DisplayMemberPath="Name" SelectionChanged="ChooseMicrophone" AutomationProperties.Name="My microphone"/>
+                        </Grid>
+                        <Grid Margin="0,4">
+                            <Grid.ColumnDefinitions><ColumnDefinition Width="230"/><ColumnDefinition/></Grid.ColumnDefinitions>
+                            <TextBlock Text="Virtual microphone" VerticalAlignment="Center"/>
+                            <ComboBox x:Name="CableBox" Grid.Column="1" DisplayMemberPath="Name" SelectionChanged="ChooseCable" AutomationProperties.Name="Virtual microphone"/>
+                        </Grid>
+                        <CheckBox Content="My voice" IsChecked="{ui:Edit ShareVoice}"/>
+                        <CheckBox Content="MVP music" IsChecked="{ui:Edit ShareMusic}"/>
+                        <CheckBox Content="Hold my talk key while my MVP music plays" IsChecked="{ui:Edit ShareHoldKey}"/>
+                        <StackPanel x:Name="KeyRow" Orientation="Horizontal" Margin="0,4,0,4">
+                            <TextBlock Text="Talk key in CS2" Width="230" VerticalAlignment="Center"/>
+                            <Button x:Name="KeyButton" MinWidth="110" Click="ChangeKey" LostKeyboardFocus="StopKeyChange" PreviewKeyDown="PickKey" PreviewMouseDown="PickMouse"/>
+                            <Button x:Name="KeyDefault" Content="Use default" Margin="8,0,0,0" Click="ResetKey"/>
+                        </StackPanel>
+                        <TextBlock Style="{StaticResource Hint}" Margin="0,0,0,8" Text="Is your microphone always on in CS2? Then turn this off, because no key is needed."/>
+                        <ui:SliderRow Label="Voice volume" LabelWidth="230" Minimum="0" Maximum="200" Step="5" Unit="%" Value="{ui:Edit ShareVoiceVolume}"/>
+                        <ui:SliderRow Label="MVP music volume" LabelWidth="230" Minimum="0" Maximum="100" Step="5" Unit="%" Value="{ui:Edit ShareMusicVolume}"/>
+                        <Grid Margin="0,5">
+                            <Grid.ColumnDefinitions><ColumnDefinition Width="230"/><ColumnDefinition/></Grid.ColumnDefinitions>
+                            <TextBlock Text="My voice right now" VerticalAlignment="Center"/>
+                            <Border Grid.Column="1" x:Name="LevelBack" Height="6" CornerRadius="3" Background="{StaticResource Field}">
+                                <Border x:Name="LevelBar" Width="0" CornerRadius="3" HorizontalAlignment="Left" Background="{StaticResource Accent}"/>
+                            </Border>
+                        </Grid>
+                        <TextBlock x:Name="ShareStatus" TextWrapping="Wrap" Margin="0,8,0,0"/>
+                        <TextBlock Style="{StaticResource Hint}" Margin="0,8,0,0"
+                                   Text="To talk, use your talk key as usual. Some anti-cheats outside of Valve servers, such as FACEIT, may not like programs that press keys: turn that off there. While FragFlash is closed or this is off, the virtual microphone is silent: choose your real microphone in CS2 again. Loud music can get you muted or reported, so keep it low."/>
+                    </StackPanel>
+                </StackPanel>
+            </Border>
+
+            <Border Style="{StaticResource CardBox}">
+                <StackPanel>
                     <TextBlock Text="Program" Style="{StaticResource Heading}" Margin="0,0,0,8"/>
                     <CheckBox x:Name="AutostartBox" Content="Start with Windows, hidden in the tray" Click="ToggleAutostart"/>
                     <CheckBox Content="Minimize to the tray" IsChecked="{ui:Edit MinimizeToTray}"/>

@@ -18,6 +18,8 @@ namespace FragFlash
         private bool bombWarned;
         private bool roundWarned;
         private bool mvpPlayed;
+        private int kills;
+        private int lastRoundKills;
         private DateTime? bombWarningAt;
         private DateTime? roundWarningAt;
 
@@ -25,6 +27,9 @@ namespace FragFlash
 
         /// <summary>True while the player is alive in a running round.</summary>
         public bool Alive { get; private set; }
+
+        /// <summary>Kills of the player in the round that the MVP music is for.</summary>
+        public int MvpKills => phase == RoundPhase.FreezeTime ? lastRoundKills : kills;
 
         /// <summary>Call for every update from the game. Returns music to start, in order.</summary>
         public List<MusicEvent> Update(GameState gs, DateTime now)
@@ -55,6 +60,7 @@ namespace FragFlash
 
             if (newPhase == RoundPhase.FreezeTime && oldPhase != RoundPhase.FreezeTime)
             {
+                lastRoundKills = kills;
                 NewRound();
                 cues.Add(MusicEvent.FreezeTime);
             }
@@ -66,6 +72,9 @@ namespace FragFlash
                     roundWarningAt = now.AddSeconds(seconds - Warning);
                 if (oldPhase != RoundPhase.Undefined) cues.Add(MusicEvent.RoundStart);
             }
+
+            // While watching a teammate, the number is theirs.
+            if (MomentTracker.IsLocalPlayer(gs) && gs.Player.State.RoundKills >= 0) kills = gs.Player.State.RoundKills;
 
             if (phase == RoundPhase.Live && gs.Round.Bomb == BombState.Planted && !bombPlanted)
             {
@@ -134,6 +143,7 @@ namespace FragFlash
 
         private void NewRound()
         {
+            kills = 0;
             bombPlanted = bombWarned = roundWarned = mvpPlayed = false;
             bombWarningAt = roundWarningAt = null;
         }

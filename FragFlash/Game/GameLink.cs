@@ -158,15 +158,15 @@ namespace FragFlash
             // Several things can happen in one update. The last one that has music wins.
             for (int i = cues.Count - 1; i >= 0; i--)
             {
-                Track track = kit.Pick(cues[i]);
+                Track track = cues[i] == MusicEvent.Mvp ? kit.PickMvp(director.MvpKills) : kit.Pick(cues[i]);
                 if (track == null)
                 {
                     // Old music must not run on into a new round.
                     if (cues[i] == MusicEvent.RoundStart) player.Stop();
                     continue;
                 }
-                Logger.LogEvent("Music", $"{cues[i]}: {track.File}");
-                try { player.Play(kit.PathOf(track), track, cues[i] == MusicEvent.MainMenu, MusicEvents.DefaultLength(cues[i])); }
+                Logger.LogEvent("Music", $"{cues[i]}: {track.File}" + (cues[i] == MusicEvent.Mvp ? $", kills={director.MvpKills}" : ""));
+                try { player.Play(kit.PathOf(track), track, cues[i] == MusicEvent.MainMenu, MusicEvents.DefaultLength(cues[i]), cues[i] == MusicEvent.Mvp); }
                 catch (Exception ex) { Logger.LogError($"Track could not be played: {track.File}", ex); }
                 return;
             }

@@ -41,7 +41,7 @@ namespace FragFlash
             {
                 Kit = kit,
                 Image = Ui.LoadImage(kit.ArtworkPath, 300),
-                Details = $"{kit.Tracks.Count(pair => pair.Value.Count > 0)} of {MusicEvents.All.Count} events have music",
+                Details = $"{MusicEvents.All.Count(item => kit.For(item.Event).Count > 0)} of {MusicEvents.All.Count} events have music",
                 IsActive = kit == Hub.SelectedKit
             }).ToList();
             Empty.Visibility = Hub.Kits.Kits.Count == 0 ? Visibility.Visible : Visibility.Collapsed;

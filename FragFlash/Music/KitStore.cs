@@ -66,7 +66,7 @@ namespace FragFlash
 
         public void Save(MusicKit kit)
         {
-            Files.WriteAtomically(Path.Combine(kit.Folder, KitFile), JsonConvert.SerializeObject(kit, Formatting.Indented));
+            Files.WriteAtomically(Path.Combine(kit.Folder, KitFile), kit.ToJson());
         }
 
         public void Rename(MusicKit kit, string name)
@@ -128,7 +128,7 @@ namespace FragFlash
                         if (File.Exists(file)) archive.CreateEntryFromFile(file, "audio/" + name, CompressionLevel.Fastest);
                     }
                     using var writer = new StreamWriter(archive.CreateEntry(KitFile).Open());
-                    writer.Write(JsonConvert.SerializeObject(kit, Formatting.Indented));
+                    writer.Write(kit.ToJson());
                 }
                 File.Move(temporary, zipPath, true);
             }

@@ -22,6 +22,19 @@ namespace FragFlash
         public int FadeOutMs { get; set; } = 800;
         public bool MuteWhenInactive { get; set; } = true;
 
+        /// <summary>Sends the microphone and MVP music to a virtual microphone for teammates.</summary>
+        public bool ShareEnabled { get; set; }
+        /// <summary>A device id, or empty for the standard one.</summary>
+        public string ShareMicrophone { get; set; } = "";
+        public string ShareCable { get; set; } = "";
+        public bool ShareVoice { get; set; } = true;
+        public bool ShareMusic { get; set; } = true;
+        /// <summary>Holds the talk key during MVP music. Off for players whose microphone is always on.</summary>
+        public bool ShareHoldKey { get; set; } = true;
+        public string ShareKey { get; set; } = TalkKey.Default;
+        public int ShareVoiceVolume { get; set; } = 100;
+        public int ShareMusicVolume { get; set; } = 35;
+
         public bool MinimizeToTray { get; set; } = true;
         public bool CheckForUpdates { get; set; } = true;
 
@@ -76,6 +89,11 @@ namespace FragFlash
         {
             GameFolder ??= "";
             SelectedKit ??= "";
+            ShareMicrophone ??= "";
+            ShareCable ??= "";
+            if (ShareKey == null || !TalkKey.IsValid(ShareKey)) ShareKey = TalkKey.Default;
+            ShareVoiceVolume = Math.Clamp(ShareVoiceVolume, 0, 200);
+            ShareMusicVolume = Math.Clamp(ShareMusicVolume, 0, 100);
             if (Port is < 1024 or > 65535) Port = DefaultPort;
             MusicVolume = Math.Clamp(MusicVolume, 0, 100);
             AliveVolume = Math.Clamp(AliveVolume, 0, 100);

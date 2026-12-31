@@ -1,11 +1,12 @@
-The first release of FragFlash.
+**Important fix:** music in 1.0.0 became distorted and too loud, because old sound was not cleared. Please update.
 
-- Pictures and sounds for kills, headshots, streaks, MVP, death and more
-- Advanced mode with own sounds for every gun, knife and grenade
-- Cut kill sounds out of YouTube videos
-- Music kits made from one song, a link, or a ZIP, including CS-Jukebox V2 kits
+New, all optional:
 
-**To install:** download `FragFlash.exe`, put it in its own folder and start it. Restart CS2 once, and set it to Fullscreen Windowed.
+- **Teammates can hear your MVP music.** FragFlash mixes it with your microphone, so you can keep talking. Needs the free [VB-CABLE](https://vb-audio.com/Cable/).
+- FragFlash holds your talk key while that music plays. Choose the key, or switch this off if your microphone is always on.
+- **Different MVP music by kills:** 1, 2, 3, 4 or an ace. Switch it on in the kit creator.
+
+**To install:** download `FragFlash.exe` and replace your old one. Your settings and kits stay. New here? Put it in its own folder, start it, restart CS2 once, and set CS2 to Fullscreen Windowed.
 
 Windows may warn about an unknown publisher, because the program is not signed.
 

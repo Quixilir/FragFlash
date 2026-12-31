@@ -36,6 +36,9 @@ namespace FragFlash
         /// <summary>Raised, on any thread, when a preview starts or ends.</summary>
         public event Action PreviewChanged;
 
+        /// <summary>Also receives the tracks played with share, before the master volume. Called on the audio thread.</summary>
+        public Action<float[], int> Listener { get; set; }
+
         public int FadeOutMs { get; set; } = 800;
 
         /// <summary>From 0 to 1, for all music.</summary>
@@ -49,9 +52,12 @@ namespace FragFlash
 
         public bool IsPlaying { get { lock (gate) return voices.Any(voice => !voice.Ending); } }
 
-        public void Play(string path, Track track, bool loop = false, double maximumSeconds = 0)
+        /// <summary>True while a track that is shared with teammates can be heard.</summary>
+        public bool IsSharing { get { lock (gate) return voices.Any(voice => voice.Shared); } }
+
+        public void Play(string path, Track track, bool loop = false, double maximumSeconds = 0, bool share = false)
         {
-            Start(path, track, loop, track.Length > 0 ? track.Length : maximumSeconds, false);
+            Start(path, track, loop, track.Length > 0 ? track.Length : maximumSeconds, false, share);
         }
 
         /// <summary>Plays a track from the kit editor. Throws when the file cannot be played.</summary>
@@ -87,9 +93,9 @@ namespace FragFlash
             PreviewChanged?.Invoke();
         }
 
-        private void Start(string path, Track track, bool loop, double seconds, bool preview)
+        private void Start(string path, Track track, bool loop, double seconds, bool preview, bool share = false)
         {
-            var voice = new Voice(this, path, track, loop, seconds, preview, FadeOutMs);
+            var voice = new Voice(this, path, track, loop, seconds, preview, FadeOutMs) { Shared = share };
             lock (gate)
             {
                 if (disposed)
@@ -175,7 +181,8 @@ namespace FragFlash
         private sealed class Mixer : ISampleProvider
         {
             private readonly MusicPlayer player;
-            private float[] part = Array.Empty<float>();
+            private float[] part = Array.Empty<float>(), shared = Array.Empty<float>();
+            private float master = -1;
 
             public Mixer(MusicPlayer player) => this.player = player;
 
@@ -183,8 +190,15 @@ namespace FragFlash
 
             public int Read(float[] buffer, int offset, int count)
             {
-                Array.Clear(buffer, offset, count);
+                // Not Array.Clear: NAudio passes bytes disguised as floats, and it would clear only a quarter.
+                for (int n = offset; n < offset + count; n++) buffer[n] = 0;
                 if (part.Length < count) part = new float[count];
+                Action<float[], int> listener = player.Listener;
+                if (listener != null)
+                {
+                    if (shared.Length < count) shared = new float[count];
+                    Array.Clear(shared, 0, count);
+                }
                 bool previewEnded = false;
                 lock (player.gate)
                 {
@@ -193,6 +207,8 @@ namespace FragFlash
                         Voice voice = player.voices[i];
                         int read = voice.Read(part, 0, count);
                         for (int n = 0; n < read; n++) buffer[offset + n] += part[n];
+                        if (listener != null && voice.Shared)
+                            for (int n = 0; n < read; n++) shared[n] += part[n];
                         if (read == count) continue;
                         player.voices.RemoveAt(i);
                         voice.Dispose();
@@ -203,7 +219,15 @@ namespace FragFlash
                         }
                     }
                 }
-                for (int n = offset; n < offset + count; n++) buffer[n] = Math.Clamp(buffer[n], -1f, 1f);
+                listener?.Invoke(shared, count);
+                float target = player.masterVolume;
+                if (master < 0) master = target;
+                for (int n = offset; n < offset + count; n++)
+                {
+                    // Per sample, so half the step of a single track, which counts frames.
+                    master += (target - master) * 0.00025f;
+                    buffer[n] = Math.Clamp(buffer[n] * master, -1f, 1f);
+                }
                 if (previewEnded) Task.Run(() => player.PreviewChanged?.Invoke());
                 return count;
             }
@@ -257,6 +281,7 @@ namespace FragFlash
 
             public Track Track { get; }
             public bool IsPreview { get; }
+            public bool Shared { get; init; }
             public bool Ending => position >= fadeOutStart;
             public float Loudness { get; set; } = 1;
 
@@ -277,7 +302,7 @@ namespace FragFlash
                     return 0;
                 }
 
-                float target = player.masterVolume * Loudness * Track.Volume / 100f * (IsPreview ? 1 : player.gameVolume);
+                float target = Loudness * Track.Volume / 100f * (IsPreview ? 1 : player.gameVolume);
                 if (volume < 0) volume = target;
                 int frames = read / 2;
                 for (int i = 0; i < frames; i++, position++)

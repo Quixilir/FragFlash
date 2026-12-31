@@ -130,6 +130,8 @@
                                                     </ItemsControl.ItemTemplate>
                                                 </ItemsControl>
                                                 <Button Tag="&#xE710;" Content="Add music" HorizontalAlignment="Left" Padding="11,5" FontSize="12.5" Click="AddTrack"/>
+                                                <CheckBox Content="Different music for 1, 2, 3, 4 and 5 kills" Margin="0,10,0,0" IsChecked="{Binding ByKills, Mode=OneWay}"
+                                                          Visibility="{Binding IsMvp, Converter={StaticResource Visible}}" Click="ToggleMvpByKills"/>
                                             </StackPanel>
                                         </Grid>
                                     </Border>

@@ -32,7 +32,9 @@ FragFlash shows a picture from your folder when you get a kill, plays a sound, a
 - Paste a YouTube link, or a Spotify link to find the same song on YouTube
 - Several tracks per event, each with its own start, length and volume
 - Smooth crossfades, and quieter music while you are alive if you want it
+- **MVP music by kills**, if you want it: different music for an MVP with 1, 2, 3, 4 kills or an ace
 - Import and export as ZIP. Kits exported from CS-Jukebox V2 work too.
+- **Teammates can hear your MVP music**, if you want it: FragFlash mixes it with your microphone, so you can keep talking. See [below](#let-teammates-hear-your-mvp-music).
 - **Kits from Reddit** opens the community page [r/CSJukeboxV2Kits](https://www.reddit.com/r/CSJukeboxV2Kits) in your browser. Download a kit there, and FragFlash notices the ZIP in your Downloads folder and offers to import it.
 
 Everything can be switched on or off.
@@ -65,9 +67,27 @@ Put pictures in these optional subfolders. **Create the subfolders** makes them 
 
 If several fit, the order is: rare, streak, knife, weapon, headshot, main pictures.
 
+### Let teammates hear your MVP music
+
+This is off until you switch it on. All other music and sounds stay with you.
+
+1. Install [VB-CABLE](https://vb-audio.com/Cable/), a free virtual microphone, and restart Windows.
+2. In FragFlash, open **Settings** and switch on **Let teammates hear my MVP music**. Choose your real microphone if the standard one is wrong.
+3. In CS2, open the audio settings and choose **CABLE Output** as the voice input device.
+
+FragFlash holds your talk key while your MVP music plays. The default is Mouse 4, as in CS2, and you can choose another. If your microphone is always on in CS2, switch this off.
+
+- While FragFlash is closed, the virtual microphone is silent. Choose your real microphone in CS2 again if you play without FragFlash.
+- If you hear yourself, open the Windows sound settings for CABLE Output and turn off **Listen to this device**.
+- Keep the music low. Players can mute or report you for loud music.
+
 ## Is it safe?
 
-FragFlash uses [Game State Integration](https://developer.valvesoftware.com/wiki/Counter-Strike:_Global_Offensive_Game_State_Integration), Valve's official way for the game to report what is happening. It never reads or changes the game's memory or files, apart from adding its configuration file. The overlay is a separate see-through window that cannot take focus, clicks or keys. This describes how it works. Valve does not review or endorse it.
+FragFlash uses [Game State Integration](https://developer.valvesoftware.com/wiki/Counter-Strike:_Global_Offensive_Game_State_Integration), Valve's official way for the game to report what is happening. It never reads or changes the game's memory or files, apart from adding its configuration file. The overlay is a separate see-through window that cannot take focus, clicks or keys.
+
+If you let teammates hear your MVP music, FragFlash also presses your talk key, through the normal Windows input functions and only while CS2 is the active window. Anti-cheats outside of Valve servers, such as FACEIT, may not like programs that press keys, so switch that part off there. Your microphone is only opened while this feature is on, and nothing is recorded or sent anywhere except to the virtual microphone.
+
+This describes how it works. Valve does not review or endorse it.
 
 ## Good to know
 

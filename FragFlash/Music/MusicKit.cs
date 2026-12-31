@@ -8,7 +8,8 @@ namespace FragFlash
 {
     public enum MusicEvent
     {
-        MainMenu, FreezeTime, RoundStart, BombPlanted, BombTenSeconds, RoundTenSeconds, Mvp, RoundWon, RoundLost, PlayerDeath
+        MainMenu, FreezeTime, RoundStart, BombPlanted, BombTenSeconds, RoundTenSeconds, Mvp, RoundWon, RoundLost, PlayerDeath,
+        MvpOneKill, MvpTwoKills, MvpThreeKills, MvpFourKills, MvpFiveKills
     }
 
     /// <summary>One piece of music: a file, and which part of it to play.</summary>
@@ -39,6 +40,9 @@ namespace FragFlash
         public string Artwork { get; set; } = "";
         public Dictionary<MusicEvent, List<Track>> Tracks { get; set; } = new();
 
+        /// <summary>Uses the MVP music for the number of kills in the round, where there is any.</summary>
+        public bool MvpByKills { get; set; }
+
         [JsonIgnore]
         public string Folder { get; set; } = "";
 
@@ -54,6 +58,21 @@ namespace FragFlash
         {
             if (!Tracks.TryGetValue(musicEvent, out List<Track> tracks)) Tracks[musicEvent] = tracks = new List<Track>();
             return tracks;
+        }
+
+        /// <summary>Picks MVP music. A number of kills without music of its own uses the normal one.</summary>
+        public Track PickMvp(int kills)
+        {
+            Track own = MvpByKills && kills > 0 ? Pick(MusicEvents.MvpWithKills(kills)) : null;
+            return own ?? Pick(MusicEvent.Mvp);
+        }
+
+        public string ToJson()
+        {
+            // Versions before 1.1 cannot read these events, so leave them out unless they are used.
+            foreach (var item in MusicEvents.MvpKills)
+                if (Tracks.TryGetValue(item.Event, out List<Track> tracks) && tracks.Count == 0) Tracks.Remove(item.Event);
+            return JsonConvert.SerializeObject(this, Formatting.Indented);
         }
 
         public Track Pick(MusicEvent musicEvent)
@@ -88,6 +107,18 @@ namespace FragFlash
             (MusicEvent.RoundLost, "Round lost", "LOSS", "When your team loses"),
             (MusicEvent.PlayerDeath, "Death", "DEATH", "When you die, unless the bomb is planted")
         };
+
+        /// <summary>Shown when a kit has MVP music by number of kills. In order, from one kill to five.</summary>
+        public static readonly IReadOnlyList<(MusicEvent Event, string Name, string Tag, string Hint)> MvpKills = new[]
+        {
+            (MusicEvent.MvpOneKill, "MVP with 1 kill", "1K", "Empty uses the normal MVP music"),
+            (MusicEvent.MvpTwoKills, "MVP with 2 kills", "2K", "Empty uses the normal MVP music"),
+            (MusicEvent.MvpThreeKills, "MVP with 3 kills", "3K", "Empty uses the normal MVP music"),
+            (MusicEvent.MvpFourKills, "MVP with 4 kills", "4K", "Empty uses the normal MVP music"),
+            (MusicEvent.MvpFiveKills, "MVP with an ace", "ACE", "5 kills or more. Empty uses the normal MVP music")
+        };
+
+        public static MusicEvent MvpWithKills(int kills) => MvpKills[Math.Clamp(kills, 1, 5) - 1].Event;
 
         /// <summary>How long a track may play when it has no length of its own. Zero means no limit.</summary>
         public static double DefaultLength(MusicEvent musicEvent) => musicEvent switch
